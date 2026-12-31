@@ -62,19 +62,19 @@ Internal acceptance criteria; these question sets are not published with this re
 
 **Benchmark**: the official original LongMemEval set, 500 questions (the same official set fingerprint across all rounds).
 
-**Platform**: keyword version = the Lite configuration; vector version = keyword + vector dual retrieval (the Pro configuration); answer-time thinking version = thinks before answering (the Ultra configuration). One local answering pipeline; judging uses the official yes/no prompt, **two independent blind passes (A/B)**, completed 2026-12-01/02.
+**Platform**: Wendy Lite, Wendy Pro and Wendy Ultra, measured with one local answering pipeline; judging uses the official yes/no prompt, **two independent blind passes (A/B)**, completed 2026-12-01/02. Per-line scopes are listed in the table below.
 
 **Scores**:
 
 | Scope | Blind A | Blind B |
 |---|---|---|
-| Vector · 150-question round | **130/150 = 86.67%** | **130/150 = 86.67%** |
-| Vector · full 500 | 421/500 = 84.20% | 422/500 = 84.40% |
-| Answer-time thinking (Ultra) · full 500 | 454/500 = 90.80% | **455/500 = 91.00%** |
-| Identical 200 questions · vector | 163/200 = 81.50% | 164/200 = 82.00% |
-| Identical 200 questions · keyword | 155/200 = 77.50% | 155/200 = 77.50% |
+| Wendy Pro · 150-question round | **130/150 = 86.67%** | **130/150 = 86.67%** |
+| Wendy Pro · full 500 | 421/500 = 84.20% | 422/500 = 84.40% |
+| Wendy Ultra · full 500 | 454/500 = 90.80% | **455/500 = 91.00%** |
+| Identical 200 questions · Wendy Pro | 163/200 = 81.50% | 164/200 = 82.00% |
+| Identical 200 questions · Wendy Lite | 155/200 = 77.50% | 155/200 = 77.50% |
 
-**Conclusion**: on identical questions the vector version beats the keyword version by **+4.0 to +4.5 pp**; answer-time thinking (Ultra) adds another **+6.6 pp** over the vector version (91.0% vs 84.4%, full 500); the vector version's best single round is **86.7%** (both blind passes identical).
+**Conclusion**: on identical questions Wendy Pro beats Wendy Lite by **+4.0 to +4.5 pp**; Wendy Ultra adds another **+6.6 pp** over Wendy Pro (91.0% vs 84.4%, full 500); Wendy Pro's best single round is **86.7%** (both blind passes identical).
 
 Criteria: local run, official set + official judging prompt; not an official leaderboard submission. The raw blind-judging sheets are kept locally; every question can be re-checked.
 
@@ -173,4 +173,4 @@ Criteria: the judge differs from the official leaderboard requirement (gpt-5.2 c
 
 ## H. Wendy Ultra · answer-time thinking
 
-Thinks before answering; inherits everything in Pro. **Measured 2026-12-02**: the original LongMemEval full 500 at **91.0%** (blind B 455/500; blind A 454/500 = 90.8%), **+6.6 pp** over the vector version. Details in section C.
+Thinks before answering; inherits everything in Pro. **Measured 2026-12-02**: the original LongMemEval full 500 at **91.0%** (blind B 455/500; blind A 454/500 = 90.8%), **+6.6 pp** over Wendy Pro. Details in section C.
