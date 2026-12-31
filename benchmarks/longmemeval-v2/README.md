@@ -2,8 +2,10 @@
 
 Run date: **2026-11-26**. This directory contains the unmodified official
 small-tier data and our complete per-question results (902 rows).
-Summary JSONs live at the repo root (`results/`); the scoreboard is in
-[`README.md`](../../README.md) and [`RESULTS.md`](../../RESULTS.md).
+Summary JSONs live at the repo root (`results/`). The official-submission
+scoreboard is in [`README.md`](../../README.md) and [`RESULTS.md`](../../RESULTS.md);
+the early ablation documented here is an internal evaluation and lives on this
+page only.
 
 ## Upstream benchmark (Apache-2.0)
 

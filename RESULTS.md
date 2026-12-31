@@ -141,25 +141,9 @@ Reference-frontier comparison: RAG baseline 51.0% @ 0.2s; AgentRunbook-R 58.6% @
 
 Criteria: official answering model Qwen3.5-9B, official judge **gpt-5.2** (judging run 2026-12-08/09: **468 calls, all gpt-5.2, zero failures**); LAFS computed with the official compute_lafs.py. **Gain +11.92 = rank 1 among published entries at submission time** (~4.2× the top entry then; the conservative variant +10.11 still ranks 1st). Snapshot and provenance: [`benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md`](benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md). The official leaderboard has not been updated since 2026-11-30 and this submission has not been published yet; the official rank awaits publication. The strength is the latency-accuracy combination: 73.61% at 18.0s in the accurate tier (the reference frontier's highest-accuracy point needs 108.3s), and 61.64% at just 0.21s in the fast tier.
 
-## F. Wendy Pro · LongMemEval-V2 answering-strategy ablation (measured 2026-11-26)
+## F. Wendy Pro · LongMemEval-V2 early internal evaluation (2026-11-26)
 
-**Platform**: small tier (a 100-trajectory haystack per question), all 451 questions (enterprise 211 / web 240); answering model Qwen3.5-9B (local endpoint), judge local DeepSeek (temperature 0), official checkers. **Retrieval is computed once per question and shared by both arms** — this is an answering-strategy ablation, not a cross-system comparison.
-
-- baseline: official domain prompts, direct answer.
-- A: a premise-verification procedure before answering, plus gating on the web domain.
-
-**Results** (recomputed from the 902 raw rows, paired by question):
-
-| Arm | All 451 | enterprise (211) | web (240) |
-|---|---|---|---|
-| baseline | 132/451 = 29.27% | 48/211 = 22.75% | 84/240 = 35.00% |
-| A | **158/451 = 35.03%** | **67/211 = 31.75%** | **91/240 = 37.92%** |
-
-Net **+26 questions (+5.76 pp)**. The largest gain is on **premise-awareness questions** (128): 13.28% → **36.72%** (+28 questions).
-
-Criteria: the judge differs from the official leaderboard requirement (gpt-5.2 class); these are internal evaluation numbers, not an official leaderboard score.
-
-**Raw data published with the repo**: `benchmarks/longmemeval-v2/` (official questions and haystacks unmodified + 902 per-question rows) — audit every question. Aggregates: `results/longmemeval-v2-summary.json` and `results/longmemeval-v2-breakdown.json`.
+Before the official submission, an early answering-strategy ablation was run on the full 451-question small tier with a local stand-in judge. Those are internal R&D measurements, not leaderboard scores, so they are not listed on the scoreboard. The full method, criteria, aggregates and all 902 per-question rows are published for audit in [`benchmarks/longmemeval-v2/`](benchmarks/longmemeval-v2/README.md) (official data unmodified; aggregate JSONs under `results/`).
 
 ## G. Wendy Pro · BEAM 100K tier (measured 2026-12-18)
 

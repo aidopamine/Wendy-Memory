@@ -79,7 +79,6 @@ Platforms, criteria and dates for every test: [RESULTS.md](RESULTS.md).
 | LongMemEval (original 500-question set) | 150-question round · dual blind judging | **86.7%** (130/150) | 84.4% on the full 500; **+4 pp** vs Wendy Lite on identical questions |
 | LoCoMo (public benchmark) | 10 long conversations · 1,382 questions | **91.82%** (1269/1382) | single-hop 95.26 / temporal 91.97 / open 88.24 / multi-hop 79.81 |
 | LongMemEval-V2 official submission | small tier · 451 questions | **LAFS 67.68** | gain **+11.92** = **rank 1** among published entries at submission time (top then +2.82); judged by official gpt-5.2; not yet published by the organizers |
-| LongMemEval-V2 answering-strategy ablation | all 451 questions | **35.03%** | same-retrieval baseline 29.27%, **+5.76 pp**; premise questions 13.28% → 36.72% |
 | BEAM 100K tier (self-built) | 20 conversations · 400 questions | **53.39** | highest score in the same fair run; rubric blind judging |
 
 ### Wendy Ultra (measured 2026-12-02, inherits everything in Pro)
@@ -123,7 +122,6 @@ Reference baselines (RAG / AgentRunbook-R / AgentRunbook-C / Codex) are not rank
 - **LongMemEval original 500 (2026-12-02)** — Wendy Lite, Wendy Pro and Wendy Ultra (per-line scopes in RESULTS.md); the official yes/no judging prompt; two independent blind judging passes (A/B).
 - **LoCoMo (2026-12)** — public set: 10 long conversations, 1,382 questions; Qwen4-Max answers and judges with the official ACCURACY_PROMPT.
 - **LongMemEval-V2 official submission (2026-12-14)** — small tier; LAFS computed with the official `compute_lafs.py`; three speed tiers (fast / balanced / accurate); answering model Qwen3.5-9B, judge gpt-5.2 (the officially required judge; 468 judging calls, zero failures).
-- **LongMemEval-V2 answering-strategy ablation (2026-11-26)** — answering model Qwen3.5-9B (local endpoint), judge local DeepSeek (temperature 0), official checkers; an internal evaluation, not an official leaderboard score.
 - **BEAM (2026-12-18)** — self-built 100K tier: 20 conversations, 400 questions; identical corpus learned live by each system, identical retrieval service, identical answering model, identical rubric, blind judging.
 
 ## Three memory types · six deployment forms
