@@ -1,0 +1,153 @@
+{
+  "run": "full451_A",
+  "date": "2026-11-26",
+  "tier": "small",
+  "n_questions": 451,
+  "arms": {
+    "baseline": {
+      "n": 451,
+      "ok": 132,
+      "rate": 0.2927,
+      "abstain": 123,
+      "wrong": 196,
+      "by_domain": {
+        "enterprise": {
+          "n": 211,
+          "ok": 48,
+          "rate": 0.2275,
+          "abstain": 64,
+          "wrong": 99
+        },
+        "web": {
+          "n": 240,
+          "ok": 84,
+          "rate": 0.35,
+          "abstain": 59,
+          "wrong": 97
+        }
+      },
+      "by_eval": {
+        "llm_abstention_checker": {
+          "n": 128,
+          "ok": 19,
+          "rate": 0.1484,
+          "abstain": 48,
+          "wrong": 61
+        },
+        "llm_gotchas_checker": {
+          "n": 28,
+          "ok": 9,
+          "rate": 0.3214,
+          "abstain": 2,
+          "wrong": 17
+        },
+        "mc_choice_match": {
+          "n": 68,
+          "ok": 31,
+          "rate": 0.4559,
+          "abstain": 5,
+          "wrong": 32
+        },
+        "mc_choice_set_match": {
+          "n": 1,
+          "ok": 1,
+          "rate": 1.0,
+          "abstain": 0,
+          "wrong": 0
+        },
+        "norm_phrase_set_match": {
+          "n": 200,
+          "ok": 67,
+          "rate": 0.335,
+          "abstain": 62,
+          "wrong": 71
+        },
+        "norm_phrase_set_match_ordered": {
+          "n": 26,
+          "ok": 5,
+          "rate": 0.1923,
+          "abstain": 6,
+          "wrong": 15
+        }
+      }
+    },
+    "A": {
+      "n": 451,
+      "ok": 158,
+      "rate": 0.3503,
+      "abstain": 72,
+      "wrong": 221,
+      "by_domain": {
+        "enterprise": {
+          "n": 211,
+          "ok": 67,
+          "rate": 0.3175,
+          "abstain": 17,
+          "wrong": 127
+        },
+        "web": {
+          "n": 240,
+          "ok": 91,
+          "rate": 0.3792,
+          "abstain": 55,
+          "wrong": 94
+        }
+      },
+      "by_eval": {
+        "llm_abstention_checker": {
+          "n": 128,
+          "ok": 47,
+          "rate": 0.3672,
+          "abstain": 20,
+          "wrong": 61
+        },
+        "llm_gotchas_checker": {
+          "n": 28,
+          "ok": 12,
+          "rate": 0.4286,
+          "abstain": 3,
+          "wrong": 13
+        },
+        "mc_choice_match": {
+          "n": 68,
+          "ok": 27,
+          "rate": 0.3971,
+          "abstain": 13,
+          "wrong": 28
+        },
+        "mc_choice_set_match": {
+          "n": 1,
+          "ok": 0,
+          "rate": 0.0,
+          "abstain": 0,
+          "wrong": 1
+        },
+        "norm_phrase_set_match": {
+          "n": 200,
+          "ok": 65,
+          "rate": 0.325,
+          "abstain": 31,
+          "wrong": 104
+        },
+        "norm_phrase_set_match_ordered": {
+          "n": 26,
+          "ok": 7,
+          "rate": 0.2692,
+          "abstain": 5,
+          "wrong": 14
+        }
+      }
+    }
+  },
+  "paired": {
+    "rescued": 60,
+    "broken": 34,
+    "net": 26,
+    "net_pp": 5.76
+  },
+  "abstention_subset": {
+    "n": 128,
+    "baseline_ok": 19,
+    "A_ok": 47
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "n": 451,
+    "ok": 132,
+    "rate": 0.2927,
+    "by_eval": {
+      "llm_abstention_checker": "19/128",
+      "llm_gotchas_checker": "9/28",
+      "mc_choice_match": "31/68",
+      "mc_choice_set_match": "1/1",
+      "norm_phrase_set_match": "67/200",
+      "norm_phrase_set_match_ordered": "5/26"
+    },
+    "by_domain": {
+      "enterprise": "48/211",
+      "web": "84/240"
+    }
+  },
+  "A": {
+    "n": 451,
+    "ok": 158,
+    "rate": 0.3503,
+    "by_eval": {
+      "llm_abstention_checker": "47/128",
+      "llm_gotchas_checker": "12/28",
+      "mc_choice_match": "27/68",
+      "mc_choice_set_match": "0/1",
+      "norm_phrase_set_match": "65/200",
+      "norm_phrase_set_match_ordered": "7/26"
+    },
+    "by_domain": {
+      "enterprise": "67/211",
+      "web": "91/240"
+    }
+  }
+}

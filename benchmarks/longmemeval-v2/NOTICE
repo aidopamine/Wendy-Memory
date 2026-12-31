@@ -1,0 +1,18 @@
+LongMemEval-V2 benchmark data
+Copyright the LongMemEval-V2 authors (Di Wu, Zixiang Ji, Asmi Kawatkar,
+Bryan Kwan, Jia-Chen Gu, Nanyun Peng, Kai-Wei Chang).
+Licensed under the Apache License, Version 2.0 (see LICENSE-APACHE-2.0).
+
+The files under data/ are unmodified copies of the official small-tier release:
+  questions.jsonl      - 451 evaluation questions
+  lme_v2_small.json    - small-tier trajectory haystacks (100 trajectories per question)
+
+Upstream sources:
+  Project:  https://xiaowu0162.github.io/longmemeval-v2/
+  Paper:    https://arxiv.org/abs/2605.12493
+            "Evaluating Long-Term Agent Memory Toward Experienced Colleagues"
+  Dataset:  https://huggingface.co/datasets/xiaowu0162/longmemeval-v2
+
+results/results.jsonl is OUR measurement output (not upstream data):
+902 rows = 451 questions x 2 answering arms, run 2026-11-26.
+See README.md in this directory for setup, scores, and caveats.
