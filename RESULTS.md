@@ -82,7 +82,7 @@ Criteria: local run, official set + official judging prompt; not an official lea
 
 ## D. Wendy Pro · LoCoMo public benchmark (measured 2026-12)
 
-**Benchmark**: the public LoCoMo set — 10 very long conversations, 1,382 questions (single-hop 802 / multi-hop 213 / temporal 299 / open-domain 68).
+**Benchmark**: the public LoCoMo-Refined set — 10 very long conversations, 1,382 questions (single-hop 802 / multi-hop 213 / temporal 299 / open-domain 68).
 
 **Platform**: **Qwen4-Max answers and judges**, using the official ACCURACY_PROMPT (each phrasing judged separately, any CORRECT counts; over-answering a list question counts wrong; gold in absolute time but the answer only relative counts wrong). The set's sha256 was verified; 1,382/1,382 answered — no errors, no empty answers.
 
@@ -92,7 +92,7 @@ Criteria: local run, official set + official judging prompt; not an official lea
 |---|---|---|---|
 | **95.26%** | **79.81%** | **91.97%** | **88.24%** |
 
-Criteria: local run, official set + official judging prompt; not a LoCoMo official leaderboard submission.
+Criteria: local run, official set + official judging prompt; not a LoCoMo official leaderboard submission. This run uses the Agent Memory Leaderboard competition's reference memory format with one-shot answering (memory returned once, one answer, no re-checking the source); section I reports the same format with a stand-in answering model.
 
 ## E. Wendy Pro · LongMemEval-V2 official submission (2026-12-14)
 
@@ -158,3 +158,33 @@ Before the official submission, an early answering-strategy ablation was run on 
 ## H. Wendy Ultra · answer-time thinking
 
 Thinks before answering; inherits everything in Pro. **Measured 2026-12-02**: the original LongMemEval full 500 at **91.0%** (blind B 455/500; blind A 454/500 = 90.8%), **+6.6 pp** over Wendy Pro. Details in section C.
+
+## I. Wendy Pro · Agent Memory Leaderboard — local rehearsals (not an official entry)
+
+**The competition.** The Agent Memory Leaderboard (agentmemoryleaderboard.ai) is a public competition for agent memory systems. Participants build only the memory side — store and retrieve. The platform answers each question with its own locked, undisclosed model: memory is returned once, the answer is given once, and there is no going back to re-check the source. Retrieval returns at most 100 items; the answer window's input budget is 117,760 tokens. **We did not enter officially.** Everything below is a local rehearsal under the competition's format.
+
+**Rehearsal 1 (2026-12-04/05).** LoCoMo with the adversarial questions removed, 1,540 questions; Qwen4-Max answers and judges.
+
+| Memory layout | Score |
+|---|---|
+| 44,000-character memory context | 78.77% (1213/1540) |
+| + competition-style memory layout | **81.49%** (1255/1540) |
+
+Paired by question: +83 / −41, p=0.0002 — the layout gain is real.
+
+**Rehearsal 2 (2026-12-22).** LoCoMo-Refined, 1,382 questions. The competition reference system's stored memory format was copied verbatim (1,352 + 30 items verified character-by-character), with its official answering prompt and official judging method (each acceptable phrasing judged separately; any CORRECT counts).
+
+| Answering model | Score |
+|---|---|
+| Qwen4-Max | **91.82%** (1269/1382) — the LoCoMo-Refined row in the scoreboard |
+| Self-hosted fast open model (DeepSeek-V4.1-Flash class), standing in for the platform's undisclosed model | **80.68%** (1115/1382) |
+
+Breakdown of the 80.68% run: single-hop 90.27 / multi-hop 60.09 / temporal 72.58 / open-domain 67.65. The only difference between the two runs is the answering model: **−11.14 pp**.
+
+**Why these rehearsal scores are lower than our headline scores.**
+
+1. **One-shot answering.** Our own pipeline may re-check the original records before answering ("let me check the original records"); the competition forbids that. On a separate 92-question probe, re-checking rescued 18 of 46 previously wrong answers and turned no correct answer wrong — that capability is switched off in this format.
+2. **The answering model is a stand-in.** The platform's real answering model is locked and undisclosed. Simulating it with a cheap self-hosted fast model costs 11.14 pp on identical memory, prompt and judging (measured above). With Qwen4-Max answering, the same rehearsal reaches 91.82%.
+3. **Different question sets.** 1,540 (original LoCoMo minus adversarial) and 1,382 (LoCoMo-Refined) are different sets; scores across them are not directly comparable.
+
+These are self-tests under the competition format, not official rankings; because the platform's answering model is unknown, they cannot be directly compared with published competition scores. For reference: the best published LoCoMo-Refined score is 82.65% (MemoraX, 2026-04-26). Our 91.82% run is 9.17 pp above it — with the condition that we use Qwen4-Max to answer and judge (official strict prompt), while that entry does not state its answering model.
