@@ -158,6 +158,12 @@ That's where we're headed: **skill files fade away, because Wendy remembers ever
 README.md                              this file (introduction + per-line scoreboards)
 RESULTS.md                             platform, criteria, numbers and dates for every test
 LICENSE                                GPL-3.0 (docs and results in this repo)
+LICENSING.md                           the three licence tracks for the day the source opens
+RESEARCH_LICENSE.md                    free licence for research and space missions
+CLA.md                                 contributor licence agreement (individual + entity)
+CONTRIBUTING.md                        how to contribute
+CONTRIBUTORS.md                        contributors who have signed the CLA
+.github/PULL_REQUEST_TEMPLATE.md       pull-request checklist (CLA sign-off)
 assets/scoreboard-chart.svg            Lite headline comparison chart
 assets/lme-v2-comparison.svg           LongMemEval-V2 rival comparison (gain + latency-accuracy)
 results/longmemeval-v2-summary.json    LongMemEval-V2 aggregate (451 questions × 2 arms)
@@ -175,7 +181,8 @@ benchmarks/longmemeval-v2/
 
 - Docs and test results in this repo: **GPL-3.0** (see [LICENSE](LICENSE)).
 - Benchmark data under `benchmarks/longmemeval-v2/data/`: **Apache-2.0**, © the LongMemEval-V2 authors; attribution and sources in [NOTICE](benchmarks/longmemeval-v2/NOTICE).
-- **Source code is not open at this time** and is not published in this repo.
+- **Source code is not open at this time** and is not published in this repo. The licence plan for the day it is released — AGPL-3.0 in public, a paid commercial licence, a free research-and-space licence — is in [LICENSING.md](LICENSING.md).
+- Contributions: [CLA.md](CLA.md) · [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contact
 
