@@ -1,5 +1,8 @@
 # Wendy Memory
 
+> [!IMPORTANT]
+> **From the founder.** Anthropic banned my Claude account with **$2,000 of prepaid balance still inside** — money I cannot get back. The ban made it hard for me to continue my work. I'm putting this on the public record.
+
 **Wendy Memory · the long-term memory layer for LLMs and agents**
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
