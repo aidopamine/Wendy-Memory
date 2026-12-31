@@ -37,7 +37,7 @@ reference frontier (log-latency integral, T in [1s, 200s]). Reference systems ar
 - The official leaderboard had not been updated since 2026-11-30; this submission
   has not yet been published by the organizers. Official rank pending publication.
 
-Provenance: fetch output recorded in the project log
-`聊天记录导出_longmemevel投递_20261214.md` (2026-12-13 23:23 terminal records);
+Provenance: fetch output recorded in the project's submission log (chat export
+dated 2026-12-14; 2026-12-13 23:23 terminal records, kept locally);
 submission package metadata (`operating_point_metadata.json`, `run_args.json`)
 records the reader/judge models; `submission_overview.json` records the LAFS values.

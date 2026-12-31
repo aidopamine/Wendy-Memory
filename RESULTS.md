@@ -1,176 +1,176 @@
-# 测试明细与口径（RESULTS）
+# Test details and criteria (RESULTS)
 
-本文件是 [README](README.md) 成绩单的逐项展开：**什么测试、什么平台、什么成绩、什么时候测的**。成绩按产品线归属（Lite / Pro / Ultra），高级线完整继承低级线能力；同一项测试取各版本实测最高分。
+This file expands the [README](README.md) scoreboards item by item: **which test, which platform, which score, when it was measured**. Scores belong to product lines (Lite / Pro / Ultra); each higher line fully inherits the lower one; for the same test we publish the highest measured score across versions.
 
-## 0. 怎么读
+## 0. How to read this
 
-- **Wendy Lite**＝免费基础线。
-- **Wendy Pro**＝高级线，完整继承 Lite 全部能力。
-- **Wendy Ultra**＝旗舰线，完整继承 Pro 全部能力（实测 2026-12-02，LongMemEval 原版 500 题 91.0%）。
-- **RAG＋记忆层**＝对照系统，按常见做法自行实现：原文检索 1500 字＋记忆层 400 字。
-- **全量历史携带**＝把整段聊天历史都带上、超过 4 万字才压缩的方案（当前主流客户端做法）。
-- 自建题集为**盲判**：裁判看问题、参考答案和出处原文按意思判对错，不知道是哪个系统答的；差距用成对检验，p<0.05 才算真有差别。
-- 自建题集背景为单一用户的真实聊天与项目记录（脱敏）。
+- **Wendy Lite** — the free base line.
+- **Wendy Pro** — the advanced line; inherits everything in Lite.
+- **Wendy Ultra** — the flagship line; inherits everything in Pro (measured 2026-12-02: 91.0% on the original LongMemEval 500).
+- **RAG + memory layer** — the control system, built following common practice: 1,500 chars of retrieved source text plus a 400-char memory layer.
+- **Full-history carry** — carries the entire chat history and only compresses once past ~40K chars (what mainstream clients do today).
+- Self-built sets are **blind-judged**: the judge sees the question, the reference answer and the source text and scores by meaning, without knowing which system answered; differences use paired tests, p<0.05 to count as real.
+- Self-built sets are drawn from one real user's chats and project records (anonymized).
 
 ---
 
-## A. Wendy Lite · 自建题集电池（实测 2026-10-21 至 10-22）
+## A. Wendy Lite · self-built test battery (measured 2026-10-21 to 10-22)
 
-**平台**：三个系统（Wendy Lite / RAG＋记忆层 / 全量历史携带）用**同一个本地模型**、同一批题，上下文都约 2000 字。每项跑两遍（下表为 第 1 遍 / 第 2 遍）。问答按意思盲判。Wendy 平时快答；回答的模型发现记忆里没有答案时，先说「这个我查一下」，把相关原始记录读完再答。
+**Platform**: three systems (Wendy Lite / RAG+memory layer / full-history carry), **one local model**, one question set, ~2,000 chars of context each. Every test run twice (table: run 1 / run 2). Q&A blind-judged by meaning. Wendy normally answers fast; when the answering model finds no answer in memory, it first says "let me check the original records", reads the relevant raw records, then answers.
 
-| 测试 | 满分 | Wendy Lite | RAG＋记忆层 | 全量历史携带 | 结论 |
+| Test | Full score | Wendy Lite | RAG+memory layer | Full-history carry | Verdict |
 |---|---|---|---|---|---|
-| 常规问答 | 241 题 | **189 / 185** | 160 / 162 | — | 显著领先（p=0.00026 / 0.0038） |
-| 隐性约束 · 想起规矩 | 78 题 | **49 / 48** | 5 / 5 | — | 显著领先，约 10 倍（p≈1e-13） |
-| 隐性约束 · 守住规矩 | 78 题 | **50 / 48** | 27 / 32 | — | 显著领先（p=5.6e-6 / 0.00086） |
-| 超长对话 | 360 次 | **290**（80.6%） | 268（74.4%） | 288（80.0%） | 显著领先 RAG（p=0.03）；与全量历史携带打平，上下文只用 1/16 |
-| 图片记忆 | 8 张带字图 | **7/8** | — | — | 只发文字的对照组 0/8 |
+| Everyday Q&A | 241 | **189 / 185** | 160 / 162 | — | significant lead (p=0.00026 / 0.0038) |
+| Remembering the rules | 78 | **49 / 48** | 5 / 5 | — | significant lead, ~10× (p≈1e-13) |
+| Keeping the rules | 78 | **50 / 48** | 27 / 32 | — | significant lead (p=5.6e-6 / 0.00086) |
+| Very long conversations | 360 | **290** (80.6%) | 268 (74.4%) | 288 (80.0%) | beats RAG (p=0.03); ties full-history carry with 1/16 the context |
+| Image memory | 8 images with text | **7/8** | — | — | text-only control 0/8 |
 
-**隐性约束题**专挑「不带记忆就会犯错」的场景：比如项目里定过的规矩，用户这次没提。「想起规矩」＝规矩真的进了上下文（62.8% vs 6.4%）；「守住规矩」＝回答真的照规矩办。
+**Implicit-constraint questions** deliberately pick situations where you fail without memory: for example, a rule set earlier in the project that the user does not repeat this time. "Remembering" = the rule actually made it into context (62.8% vs 6.4%); "keeping" = the answer actually follows the rule.
 
-### 超长对话分段（360 次＝很早 / 中间 / 刚说过 × 同一窗口 / 新窗口）
+### Long-conversation breakdown (360 = early / middle / just-said × same window / new window)
 
-| 窗口 | 很早的事 (58) | 中间的事 (60) | 刚说过的事 (62) |
+| Window | Early (58) | Middle (60) | Just said (62) |
 |---|---|---|---|
-| 同一窗口 | 44 | 51 | 43 |
-| 新窗口 | 47 | 51 | 54 |
+| Same window | 44 | 51 | 43 |
+| New window | 47 | 51 | 54 |
 
-### 用了多少上下文（平均每次）
+### Context used (average per turn)
 
-| 系统 | 同一窗口 | 新窗口 |
+| System | Same window | New window |
 |---|---|---|
-| 全量历史携带 | **30,572 字** | 1,924 字 |
-| RAG＋记忆层 | 1,925 字 | 1,927 字 |
-| Wendy Lite | **1,935 字** | 1,874 字 |
+| Full-history carry | **30,572 chars** | 1,924 chars |
+| RAG+memory layer | 1,925 chars | 1,927 chars |
+| Wendy Lite | **1,935 chars** | 1,874 chars |
 
-### 图片记忆
+### Image memory
 
-一段对话里发了 8 张带字的图，之后换新窗口问图里写了什么：**7/8 对**。只发文字的对照组：**0/8**。
+Eight images with text were sent during a conversation; later, in a new window, we asked what the images said: **7/8 correct**. The text-only control: **0/8**.
 
-## B. Wendy Lite · 时间轴与书库（2026-11 内部考核口径）
+## B. Wendy Lite · timeline and book library (2026-11, internal acceptance criteria)
 
-| 测试 | 规模 | Wendy Lite | 对照 |
+| Test | Scale | Wendy Lite | Control |
 |---|---|---|---|
-| 时间轴（「第几天发生了什么」） | 61 题 | **82%** | RAG＋记忆层无法作答 |
-| 书库章节命中 | 60 题 | **98%** | 验收线 60% |
+| Timeline ("what happened on which day") | 61 questions | **82%** | RAG+memory layer cannot answer |
+| Book library chapter hit | 60 questions | **98%** | acceptance bar 60% |
 
-内部考核口径，题目集不随本仓库发布。
+Internal acceptance criteria; these question sets are not published with this repo.
 
 ---
 
-## C. Wendy Pro / Ultra · LongMemEval 原版 500 题集（实测 2026-12-02）
+## C. Wendy Pro / Ultra · original LongMemEval 500-question set (measured 2026-12-02)
 
-**基准**：原版 LongMemEval 官方题集，500 题（全部轮次同一官方题集指纹）。
+**Benchmark**: the official original LongMemEval set, 500 questions (the same official set fingerprint across all rounds).
 
-**平台**：关键词版＝Lite 配置；向量版＝关键词＋向量双路检索（Pro 配置）；答题时思考版＝作答前先思考（Ultra 配置）。同一本地答题管道；判分用官方 yes/no 判分提示，**A/B 两次独立盲判**（判分完成 2026-12-01/02）。
+**Platform**: keyword version = the Lite configuration; vector version = keyword + vector dual retrieval (the Pro configuration); answer-time thinking version = thinks before answering (the Ultra configuration). One local answering pipeline; judging uses the official yes/no prompt, **two independent blind passes (A/B)**, completed 2026-12-01/02.
 
-**成绩**：
+**Scores**:
 
-| 口径 | 盲判 A | 盲判 B |
+| Scope | Blind A | Blind B |
 |---|---|---|
-| 向量版 · 150 题轮 | **130/150 = 86.67%** | **130/150 = 86.67%** |
-| 向量版 · 全 500 题 | 421/500 = 84.20% | 422/500 = 84.40% |
-| 答题时思考版（Ultra）· 全 500 题 | 454/500 = 90.80% | **455/500 = 91.00%** |
-| 同题 200 题对比 · 向量版 | 163/200 = 81.50% | 164/200 = 82.00% |
-| 同题 200 题对比 · 关键词版 | 155/200 = 77.50% | 155/200 = 77.50% |
+| Vector · 150-question round | **130/150 = 86.67%** | **130/150 = 86.67%** |
+| Vector · full 500 | 421/500 = 84.20% | 422/500 = 84.40% |
+| Answer-time thinking (Ultra) · full 500 | 454/500 = 90.80% | **455/500 = 91.00%** |
+| Identical 200 questions · vector | 163/200 = 81.50% | 164/200 = 82.00% |
+| Identical 200 questions · keyword | 155/200 = 77.50% | 155/200 = 77.50% |
 
-**结论**：同题对比，向量版比关键词版高 **+4.0 ~ +4.5 个百分点**；答题时思考版（Ultra）再比向量版高 **+6.6 个百分点**（91.0% vs 84.4%，全 500 题）；向量版最高单轮 **86.7%**（两盲判完全一致）。
+**Conclusion**: on identical questions the vector version beats the keyword version by **+4.0 to +4.5 pp**; answer-time thinking (Ultra) adds another **+6.6 pp** over the vector version (91.0% vs 84.4%, full 500); the vector version's best single round is **86.7%** (both blind passes identical).
 
-口径：本地运行，官方题集＋官方判分提示；非官方榜单提交。原始盲判卷留存本地，可逐题复核。
+Criteria: local run, official set + official judging prompt; not an official leaderboard submission. The raw blind-judging sheets are kept locally; every question can be re-checked.
 
 ---
 
-## D. Wendy Pro · LoCoMo 公开基准（实测 2026-12）
+## D. Wendy Pro · LoCoMo public benchmark (measured 2026-12)
 
-**基准**：LoCoMo 公开题集，10 段超长对话、1382 题（单跳 802 / 多跳 213 / 时间 299 / 开放域 68）。
+**Benchmark**: the public LoCoMo set — 10 very long conversations, 1,382 questions (single-hop 802 / multi-hop 213 / temporal 299 / open-domain 68).
 
-**平台**：44k 向量底栏＋挑句；**Qwen4-Max 答题与判分**，官方 ACCURACY_PROMPT 判法（每种说法单独判，任一 CORRECT 算对；列表题多写算错；gold 为绝对时间、只给相对时间算错）。题集 sha256 核对一致，1382/1382 无错、无空答。
+**Platform**: **Qwen4-Max answers and judges**, using the official ACCURACY_PROMPT (each phrasing judged separately, any CORRECT counts; over-answering a list question counts wrong; gold in absolute time but the answer only relative counts wrong). The set's sha256 was verified; 1,382/1,382 answered — no errors, no empty answers.
 
-**成绩（1269/1382 = 91.82%）**：
+**Score (1269/1382 = 91.82%)**:
 
-| 单跳 (802) | 多跳 (213) | 时间 (299) | 开放域 (68) |
+| Single-hop (802) | Multi-hop (213) | Temporal (299) | Open-domain (68) |
 |---|---|---|---|
 | **95.26%** | **79.81%** | **91.97%** | **88.24%** |
 
-口径：本地运行，官方题集＋官方判分提示；非 LoCoMo 官方榜单提交。
+Criteria: local run, official set + official judging prompt; not a LoCoMo official leaderboard submission.
 
-## E. Wendy Pro · LongMemEval-V2 官方提交（2026-12-14）
+## E. Wendy Pro · LongMemEval-V2 official submission (2026-12-14)
 
-**基准**：LongMemEval-V2（*Evaluating Long-Term Agent Memory Toward Experienced Colleagues*，Wu et al.，arXiv:2605.12493），small 档全 451 题。
+**Benchmark**: LongMemEval-V2 (*Evaluating Long-Term Agent Memory Toward Experienced Colleagues*, Wu et al., arXiv:2605.12493), small tier, all 451 questions.
 
-- 官网：https://xiaowu0162.github.io/longmemeval-v2/
-- 论文：https://arxiv.org/abs/2605.12493
-- 数据：https://huggingface.co/datasets/xiaowu0162/longmemeval-v2
+- Project: https://xiaowu0162.github.io/longmemeval-v2/
+- Paper: https://arxiv.org/abs/2605.12493
+- Dataset: https://huggingface.co/datasets/xiaowu0162/longmemeval-v2
 
-**提交**：2026-12-14 经官方表单提交（展示名 Wendy Memory），用官方 `compute_lafs.py` 计算（small 档，固定参考前沿）：
+**Submission**: filed through the official form on 2026-12-14 (display name: Wendy Memory); LAFS computed with the official `compute_lafs.py` (small tier, fixed reference frontier):
 
-| 项 | 值 |
+| Item | Value |
 |---|---|
-| 参考基线 LAFS | 55.76 |
-| **提交 LAFS** | **67.68** |
-| **增益** | **+11.92** |
+| Reference baseline LAFS | 55.76 |
+| **Submitted LAFS** | **67.68** |
+| **Gain** | **+11.92** |
 
-三档运行点（准确率 / 记忆查询平均延迟）：
+Three operating points (accuracy / average memory-query latency):
 
-| 档 | 准确率 | 延迟 |
+| Tier | Accuracy | Latency |
 |---|---|---|
 | fast | 61.64% | **0.21 s** |
 | balanced | 66.08% | 10.51 s |
 | accurate | 73.61% | 18.00 s |
 
-**提交时名次（small 档，按 LAFS 增益；2026-12-13 官网榜单实测快照）**：
+**Rank at submission time (small tier, by LAFS gain; live official-leaderboard snapshot 2026-12-13):**
 
-| 条目 | LAFS 增益 | 运行点（准确率 @ 延迟） |
+| Entry | LAFS gain | Operating points (accuracy @ latency) |
 |---|---|---|
-| **Wendy Memory（本提交）** | **+11.92** | 61.64% @ 0.21s ／ 66.08% @ 10.5s ／ 73.61% @ 18.0s |
-| AgentRunbook-C v2 Online（当时榜首） | +2.82 | 65.41% @ 26.1s ／ 72.73% @ 56.7s ／ 75.61% @ 130.5s |
+| **Wendy Memory (this submission)** | **+11.92** | 61.64% @ 0.21s / 66.08% @ 10.5s / 73.61% @ 18.0s |
+| AgentRunbook-C v2 Online (top at the time) | +2.82 | 65.41% @ 26.1s / 72.73% @ 56.7s / 75.61% @ 130.5s |
 | Perpetual Recall V3 | +1.10 | 53.22% @ 2.0s |
 | OPS-Agentic-Memory-v1 | +0.32 | 81.37% @ 153.6s |
 
-**同档正面对比（准确率更高、延迟更低）**：
+**Same-tier head-to-head (higher accuracy at lower latency):**
 
-| 对比 | Wendy | 对手 | 结果 |
+| Tier | Wendy | Rival | Result |
 |---|---|---|---|
-| 快档 | 61.64% @ 0.21s | Perpetual Recall V3：53.22% @ 2.0s | **+8.4 pp，快 9.3 倍** |
-| 中档 | 66.08% @ 10.5s | AgentRunbook-C v2 Online：65.41% @ 26.1s | **+0.7 pp，快 2.5 倍** |
-| 高档 | 73.61% @ 18.0s | AgentRunbook-C v2 Online：72.73% @ 56.7s | **+0.9 pp，快 3.1 倍** |
+| Fast | 61.64% @ 0.21s | Perpetual Recall V3: 53.22% @ 2.0s | **+8.4 pp, 9.3× faster** |
+| Mid | 66.08% @ 10.5s | AgentRunbook-C v2 Online: 65.41% @ 26.1s | **+0.7 pp, 2.5× faster** |
+| High | 73.61% @ 18.0s | AgentRunbook-C v2 Online: 72.73% @ 56.7s | **+0.9 pp, 3.1× faster** |
 
-对比图：`assets/lme-v2-comparison.svg`（增益条形＋延迟-准确率散点，数字均出自快照）。
+Chart: `assets/lme-v2-comparison.svg` (gain bars + latency-accuracy scatter; every number comes from the snapshot).
 
-参考前沿对照：RAG 基线 51.0%@0.2s；AgentRunbook-R 58.6%@26.9s；AgentRunbook-C 74.9%@108.3s。Wendy 的 fast 档以 0.21s 拿到 61.64%，accurate 档以 18s 拿到 73.61%（对方 108.3s 才 74.9%）。
+Reference-frontier comparison: RAG baseline 51.0% @ 0.2s; AgentRunbook-R 58.6% @ 26.9s; AgentRunbook-C 74.9% @ 108.3s. Wendy's fast tier reaches 61.64% in 0.21s; the accurate tier reaches 73.61% in 18s (the reference needs 108.3s for 74.9%).
 
-口径：官方 reader Qwen3.5-9B、官方 judge **gpt-5.2**（2026-12-08/09 判分 **468 次全部 gpt-5.2、0 失败**），LAFS 按官方 compute_lafs.py 计算。**增益 +11.92，为提交时已公布条目中第 1**（约为当时榜首的 4.2 倍；保守口径 +10.11 仍第 1）。榜单快照与出处见 [`benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md`](benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md)。官方榜单自 2026-11-30 后未更新、尚未公布本提交，正式名次待官方公布。优势在延迟-准确率综合：accurate 档 18.0s 拿 73.61%（参考前沿最高准确率点需 108.3s），fast 档 0.21s 即 61.64%。
+Criteria: official answering model Qwen3.5-9B, official judge **gpt-5.2** (judging run 2026-12-08/09: **468 calls, all gpt-5.2, zero failures**); LAFS computed with the official compute_lafs.py. **Gain +11.92 = rank 1 among published entries at submission time** (~4.2× the top entry then; the conservative variant +10.11 still ranks 1st). Snapshot and provenance: [`benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md`](benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md). The official leaderboard has not been updated since 2026-11-30 and this submission has not been published yet; the official rank awaits publication. The strength is the latency-accuracy combination: 73.61% at 18.0s in the accurate tier (the reference frontier's highest-accuracy point needs 108.3s), and 61.64% at just 0.21s in the fast tier.
 
-## F. Wendy Pro · LongMemEval-V2 回答策略消融（实测 2026-11-26）
+## F. Wendy Pro · LongMemEval-V2 answering-strategy ablation (measured 2026-11-26)
 
-**平台**：small 档（每题 100 条轨迹记忆库），全 451 题（enterprise 211 / web 240）；reader 为 Qwen3.5-9B（本地端点），judge 为本地 DeepSeek（温度 0），官方检查器计分。**每题检索只算一次，两臂复用同一份检索结果**——这是回答策略的消融，不是跨系统横评。
+**Platform**: small tier (a 100-trajectory haystack per question), all 451 questions (enterprise 211 / web 240); answering model Qwen3.5-9B (local endpoint), judge local DeepSeek (temperature 0), official checkers. **Retrieval is computed once per question and shared by both arms** — this is an answering-strategy ablation, not a cross-system comparison.
 
-- baseline：官方域提示词，直接作答。
-- A：作答前加前提核验程序，web 域加门控。
+- baseline: official domain prompts, direct answer.
+- A: a premise-verification procedure before answering, plus gating on the web domain.
 
-**成绩**（902 行原始结果按题配对重算）：
+**Results** (recomputed from the 902 raw rows, paired by question):
 
-| 臂 | 全 451 | enterprise (211) | web (240) |
+| Arm | All 451 | enterprise (211) | web (240) |
 |---|---|---|---|
 | baseline | 132/451 = 29.27% | 48/211 = 22.75% | 84/240 = 35.00% |
 | A | **158/451 = 35.03%** | **67/211 = 31.75%** | **91/240 = 37.92%** |
 
-净 **+26 题（+5.76 pp）**。最大增益在**前提类问题**（128 题）：13.28% → **36.72%**（+28 题）。
+Net **+26 questions (+5.76 pp)**. The largest gain is on **premise-awareness questions** (128): 13.28% → **36.72%** (+28 questions).
 
-口径：judge 与官方榜单要求（gpt-5.2 级）不同，本成绩为内部评测，非官方榜单分。
+Criteria: the judge differs from the official leaderboard requirement (gpt-5.2 class); these are internal evaluation numbers, not an official leaderboard score.
 
-**原始数据随仓库发布**：`benchmarks/longmemeval-v2/`（官方题目与记忆库未改动＋902 行逐题结果），可逐题审计；汇总见 `results/longmemeval-v2-summary.json` 与 `results/longmemeval-v2-breakdown.json`。
+**Raw data published with the repo**: `benchmarks/longmemeval-v2/` (official questions and haystacks unmodified + 902 per-question rows) — audit every question. Aggregates: `results/longmemeval-v2-summary.json` and `results/longmemeval-v2-breakdown.json`.
 
-## G. Wendy Pro · BEAM 10 万字档（实测 2026-12-18）
+## G. Wendy Pro · BEAM 100K tier (measured 2026-12-18)
 
-**题集**：自建 BEAM 10 万字档（beam_100K），20 段长对话、400 题。
+**Set**: self-built BEAM 100K tier — 20 long conversations, 400 questions.
 
-**平台**：同场公平对比——同一批 400 题、同语料各自 live 学习、同向量服务、同答题模型、同 rubric 盲判（温度 0），0 判分错误。
+**Platform**: a fair same-run comparison — identical 400 questions, identical corpus learned live by each system, identical retrieval service, identical answering model, identical rubric, blind judging (temperature 0), zero judging errors.
 
-**成绩：53.39**（同场各配置最高分）。
+**Score: 53.39** (the highest among configurations in the same run).
 
 ---
 
-## H. Wendy Ultra · 答题时思考
+## H. Wendy Ultra · answer-time thinking
 
-作答前先思考的模式，继承 Pro 全部能力。**实测 2026-12-02**：LongMemEval 原版全 500 题 **91.0%**（盲判 B 455/500；盲判 A 454/500 = 90.8%），比向量版高 +6.6 个百分点。明细见 C 节。
+Thinks before answering; inherits everything in Pro. **Measured 2026-12-02**: the original LongMemEval full 500 at **91.0%** (blind B 455/500; blind A 454/500 = 90.8%), **+6.6 pp** over the vector version. Details in section C.

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" viewBox="0 0 920 400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<text x="16" y="28" font-size="16" font-weight="600" fill="#8b949e">LongMemEval-V2 · small 档 · 官方榜单快照 2026-12-13</text>
-<text x="16" y="58" font-size="13" font-weight="600" fill="#8b949e">LAFS 增益（官方 compute_lafs.py）</text>
-<text x="16" y="80" font-size="12" fill="#2da44e" font-weight="600">Wendy Memory（本提交）</text>
+<text x="16" y="28" font-size="16" font-weight="600" fill="#8b949e">LongMemEval-V2 · small tier · official leaderboard snapshot 2026-12-13</text>
+<text x="16" y="58" font-size="13" font-weight="600" fill="#8b949e">LAFS gain (official compute_lafs.py)</text>
+<text x="16" y="80" font-size="12" fill="#2da44e" font-weight="600">Wendy Memory (this submission)</text>
 <rect x="16" y="86" width="298.0" height="14" fill="#2da44e" rx="2"/>
 <text x="320.0" y="97" font-size="12" fill="#2da44e" font-weight="600">+11.92</text>
-<text x="16" y="136" font-size="12" fill="#8b949e">AgentRunbook-C v2 Online（当时榜首）</text>
+<text x="16" y="136" font-size="12" fill="#8b949e">AgentRunbook-C v2 Online (top at the time)</text>
 <rect x="16" y="142" width="70.5" height="14" fill="#8b949e" rx="2"/>
 <text x="92.5" y="153" font-size="12" fill="#8b949e">+2.82</text>
 <text x="16" y="192" font-size="12" fill="#8b949e">Perpetual Recall V3</text>
@@ -13,10 +13,10 @@
 <text x="16" y="248" font-size="12" fill="#8b949e">OPS-Agentic-Memory-v1</text>
 <rect x="16" y="254" width="8.0" height="14" fill="#8b949e" rx="2"/>
 <text x="30.0" y="265" font-size="12" fill="#8b949e">+0.32</text>
-<text x="16" y="304" font-size="11" fill="#8b949e">排名指标＝LAFS 增益（准确率×延迟前沿）</text>
-<text x="16" y="320" font-size="11" fill="#8b949e">参考基线不参与排名 · 快照 2026-12-13</text>
+<text x="16" y="304" font-size="11" fill="#8b949e">Ranking metric = LAFS gain (accuracy × latency frontier)</text>
+<text x="16" y="320" font-size="11" fill="#8b949e">Reference baselines are not ranked · snapshot 2026-12-13</text>
 <line x1="440" y1="50" x2="440" y2="340" stroke="#8b949e" stroke-opacity="0.3"/>
-<text x="470" y="58" font-size="13" font-weight="600" fill="#8b949e">准确率 vs 记忆查询延迟（对数轴）</text>
+<text x="470" y="58" font-size="13" font-weight="600" fill="#8b949e">Accuracy vs memory-query latency (log scale)</text>
 <line x1="490.0" y1="75" x2="490.0" y2="320" stroke="#8b949e" stroke-opacity="0.15"/>
 <text x="490.0" y="336" font-size="10" fill="#8b949e" text-anchor="middle">0.1s</text>
 <line x1="605.1" y1="75" x2="605.1" y2="320" stroke="#8b949e" stroke-opacity="0.15"/>
@@ -36,7 +36,7 @@
 <line x1="490" y1="320" x2="870" y2="320" stroke="#8b949e" stroke-opacity="0.5"/>
 <line x1="490" y1="75" x2="490" y2="320" stroke="#8b949e" stroke-opacity="0.5"/>
 <rect x="490" y="66" width="10" height="10" fill="#2da44e"/><text x="504" y="75" font-size="11" fill="#8b949e">Wendy Memory</text>
-<rect x="620" y="66" width="10" height="10" fill="#8b949e"/><text x="634" y="75" font-size="11" fill="#8b949e">已公布对手</text>
+<rect x="620" y="66" width="10" height="10" fill="#8b949e"/><text x="634" y="75" font-size="11" fill="#8b949e">published submissions</text>
 <polyline points="768.2,195.0 807.0,150.2 848.7,132.5" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="4 3"/>
 <circle cx="768.2" cy="195.0" r="4.5" fill="#8b949e"/>
 <circle cx="807.0" cy="150.2" r="4.5" fill="#8b949e"/>
@@ -53,5 +53,6 @@
 <text x="647.8" y="273.7" font-size="10" fill="#8b949e">Perpetual Recall V3</text>
 <circle cx="856.8" cy="97.2" r="4.5" fill="#8b949e"/>
 <text x="848.8" y="110.2" font-size="10" fill="#8b949e" text-anchor="end">OPS-Agentic-Memory-v1</text>
-<text x="16" y="380" font-size="11" fill="#8b949e">Wendy 2026-12-14 提交，官方尚未公布；增益 +11.92 ＝ 当时榜首 +2.82 的 4.2 倍。出处：benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md</text>
+<text x="16" y="372" font-size="11" fill="#8b949e">Wendy submitted 2026-12-14; not yet published by the organizers. Gain +11.92 = 4.2× the top published entry (+2.82).</text>
+<text x="16" y="388" font-size="11" fill="#8b949e">Source: benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md</text>
 </svg>

@@ -2,7 +2,7 @@
 
 Run date: **2026-11-26**. This directory contains the unmodified official
 small-tier data and our complete per-question results (902 rows).
-Summary JSONs live at the repo root (`results/`); the Chinese scoreboard is in
+Summary JSONs live at the repo root (`results/`); the scoreboard is in
 [`README.md`](../../README.md) and [`RESULTS.md`](../../RESULTS.md).
 
 ## Upstream benchmark (Apache-2.0)
