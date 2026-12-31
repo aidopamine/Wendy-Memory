@@ -141,6 +141,14 @@ Six deployment forms: private endpoint · family memory hub · cloud-private pla
 As of 2026-12-25: **15** Chinese invention patent applications filed, **13** accepted (receipts issued).
 Counts only; patent titles and application numbers are not public.
 
+## Our bet
+
+The way you teach an agent your preferences today is skills: packaged instruction files you write, maintain and load. It's a workaround for one simple problem — the agent forgets.
+
+That won't last. When your assistant actually remembers what you told it — your rules, your preferences, how you like things done — packaging those instructions into files stops making sense. You say it once. It stays.
+
+That's where we're headed: **skill files fade away, because Wendy remembers everything you've told it.** The rule tests above are the first sign — 62.8% vs 6.4% on remembering your rules. We intend to finish the job.
+
 ## What's in this repo
 
 ```
