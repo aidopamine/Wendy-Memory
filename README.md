@@ -11,7 +11,7 @@
 > what happened between you and it — verbatim details, your rules, and the order
 > of events — instead of public documents (RAG) or model behavior (fine-tuning).
 > Three product lines: **Lite** (keyword retrieval, free), **Pro** (+ vector
-> retrieval), **Ultra** (full-notes mode). This repository hosts the introduction
+> retrieval), **Ultra** (answer-time thinking). This repository hosts the introduction
 > and **measured scores per line**, plus public benchmark data with per-question
 > results for audit. **Source code is not open at this time.**
 
@@ -52,7 +52,7 @@
 |---|---|---|
 | **Wendy Lite** | 关键词检索 · 约 2,000 字上下文 | 免费基础版，当天可用，数据留本地 |
 | **Wendy Pro** | Lite ＋ 向量检索 | 长历史、大语料下更高的召回与成绩 |
-| **Wendy Ultra** | Pro ＋ 全量笔记 | 携带全量笔记，约 2 倍 token 消耗，追求最大召回 |
+| **Wendy Ultra** | Pro ＋ 答题时思考 | 作答前先思考，召回与成绩最高 |
 
 **高级线完整继承低级线的全部能力。** 成绩按线归属；同一项测试取各版本实测的最高分。
 
@@ -84,9 +84,11 @@
 | LongMemEval-V2 回答策略消融 | 全 451 题 | **35.03%** | 同检索基线 29.27%，**+5.76 pp**；前提类 13.28% → 36.72% |
 | BEAM 10 万字档（自建） | 20 段 · 400 题 | **53.39** | 同场公平对比最高分，rubric 盲判 |
 
-### Wendy Ultra
+### Wendy Ultra（实测 2026-12-02，继承 Pro 全部能力）
 
-全量笔记模式（约 2 倍 token 消耗），继承 Pro 全部能力。**评测尚未跑，成绩待发布。**
+| 测试 | 规模 | Wendy Ultra | 说明 |
+|---|---|---|---|
+| LongMemEval（原版 500 题集） | 全 500 题 · 双盲判 | **91.0%**（455/500） | 答题时思考；盲判 A 90.8%，同题集向量版 84.4% |
 
 ### 三个要点
 
@@ -97,7 +99,7 @@
 ## 测试平台（概要）
 
 - **Lite 电池（2026-10）**：三个系统用同一个本地模型、同一批题，上下文都约 2000 字；每项跑两遍；盲判＋成对检验。题目背景为单一用户的真实聊天与项目记录（脱敏），对照系统按常见做法自行实现。
-- **LongMemEval 原版 500 题（2026-12-02）**：关键词＋向量双路（Pro）对比纯关键词（Lite）；官方 yes/no 判分提示，A/B 两次独立盲判。
+- **LongMemEval 原版 500 题（2026-12-02）**：关键词（Lite）／关键词＋向量双路（Pro）／答题时思考（Ultra）三配置；官方 yes/no 判分提示，A/B 两次独立盲判。
 - **LoCoMo（2026-12）**：公开题集 10 段 1382 题；44k 向量底栏＋挑句；Qwen4-Max 答题与判分，官方 ACCURACY_PROMPT 判法。
 - **LongMemEval-V2 官方提交（2026-12-14）**：small 档，官方 compute_lafs.py 计算 LAFS；三档运行点 fast / balanced / accurate。
 - **LongMemEval-V2 消融（2026-11-26）**：reader 为 Qwen3.5-9B（本地端点），judge 为本地 DeepSeek（温度 0），官方检查器计分；非官方榜单分。
