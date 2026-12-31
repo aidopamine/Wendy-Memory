@@ -1,6 +1,6 @@
 # Wendy Memory
 
-**记忆模型（Memory Modeling, MM）· 为 LLM 与 Agent 打造的长期记忆层**
+**Wendy Memory · 为 LLM 与 Agent 打造的长期记忆层**
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Results: measured](https://img.shields.io/badge/results-measured%2C%20blind--judged-brightgreen.svg)](RESULTS.md)
@@ -10,8 +10,7 @@
 > **Wendy Memory is a long-term memory layer for LLMs and agents.** It remembers
 > what happened between you and it — verbatim details, your rules, and the order
 > of events — instead of public documents (RAG) or model behavior (fine-tuning).
-> Three product lines: **Lite** (keyword retrieval, free), **Pro** (+ vector
-> retrieval), **Ultra** (answer-time thinking). This repository hosts the introduction
+> Three product lines: **Lite** (free), **Pro** (advanced), **Ultra** (flagship). This repository hosts the introduction
 > and **measured scores per line**, plus public benchmark data with per-question
 > results for audit. **Source code is not open at this time.**
 
@@ -27,7 +26,7 @@
 - **LoRA / 微调**改的是「行为」—— 不是企业的记忆。
 - **Wendy Memory** 记的是**你和它之间发生过的事**。
 
-| | RAG 检索 | LoRA / 微调 | 记忆模型 MM |
+| | RAG 检索 | LoRA / 微调 | Wendy Memory |
 |---|---|---|---|
 | 上线周期 | 周级 | 周级 | **当天可用** |
 | 日常维护 | 要人：索引、清洗、调参 | 要人：数据、训练、评测 | **不需要** |
@@ -50,9 +49,9 @@
 
 | 线 | 配置 | 定位 |
 |---|---|---|
-| **Wendy Lite** | 关键词检索 · 约 2,000 字上下文 | 免费基础版，当天可用，数据留本地 |
-| **Wendy Pro** | Lite ＋ 向量检索 | 长历史、大语料下更高的召回与成绩 |
-| **Wendy Ultra** | Pro ＋ 答题时思考 | 作答前先思考，召回与成绩最高 |
+| **Wendy Lite** | 基础版 · 免费 | 当天可用，数据留本地 |
+| **Wendy Pro** | 高级版 · 继承 Lite 全部能力 | 长历史、大语料下更高的召回与成绩 |
+| **Wendy Ultra** | 旗舰版 · 继承 Pro 全部能力 | 召回与成绩最高 |
 
 **高级线完整继承低级线的全部能力。** 成绩按线归属；同一项测试取各版本实测的最高分。
 
