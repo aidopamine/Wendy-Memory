@@ -79,7 +79,7 @@
 |---|---|---|---|
 | LongMemEval（原版 500 题集） | 150 题轮 · 双盲判 | **86.7%**（130/150） | 全 500 题 84.4%；同题对比关键词版 **+4 pp** |
 | LoCoMo（公开基准） | 10 段长对话 · 1382 题 | **91.82%**（1269/1382） | 单跳 95.26 / 时间 91.97 / 开放 88.24 / 多跳 79.81 |
-| LongMemEval-V2 官方提交 | small 档 · 451 题 | **LAFS 67.68** | 超参考基线 55.76 **+11.92**（官方脚本计算） |
+| LongMemEval-V2 官方提交 | small 档 · 451 题 | **LAFS 67.68** | 增益 **+11.92**＝提交时已公布条目**第 1**（当时榜首 +2.82）；官方 gpt-5.2 判分，官方尚未公布本提交 |
 | LongMemEval-V2 回答策略消融 | 全 451 题 | **35.03%** | 同检索基线 29.27%，**+5.76 pp**；前提类 13.28% → 36.72% |
 | BEAM 10 万字档（自建） | 20 段 · 400 题 | **53.39** | 同场公平对比最高分，rubric 盲判 |
 
@@ -100,7 +100,7 @@
 - **Lite 电池（2026-10）**：三个系统用同一个本地模型、同一批题，上下文都约 2000 字；每项跑两遍；盲判＋成对检验。题目背景为单一用户的真实聊天与项目记录（脱敏），对照系统按常见做法自行实现。
 - **LongMemEval 原版 500 题（2026-12-02）**：关键词（Lite）／关键词＋向量双路（Pro）／答题时思考（Ultra）三配置；官方 yes/no 判分提示，A/B 两次独立盲判。
 - **LoCoMo（2026-12）**：公开题集 10 段 1382 题；44k 向量底栏＋挑句；Qwen4-Max 答题与判分，官方 ACCURACY_PROMPT 判法。
-- **LongMemEval-V2 官方提交（2026-12-14）**：small 档，官方 compute_lafs.py 计算 LAFS；三档运行点 fast / balanced / accurate。
+- **LongMemEval-V2 官方提交（2026-12-14）**：small 档，官方 compute_lafs.py 计算 LAFS；三档运行点 fast / balanced / accurate；reader Qwen3.5-9B、judge gpt-5.2（官方要求，468 次判分 0 失败）。
 - **LongMemEval-V2 消融（2026-11-26）**：reader 为 Qwen3.5-9B（本地端点），judge 为本地 DeepSeek（温度 0），官方检查器计分；非官方榜单分。
 - **BEAM（2026-12-18）**：自建 10 万字档 20 段 400 题；同语料各自 live 学习、同向量服务、同答题模型、同 rubric 盲判。
 
@@ -134,6 +134,7 @@ benchmarks/longmemeval-v2/
   data/questions.jsonl                 451 题（官方原版，未改动）
   data/lme_v2_small.json               small 档记忆库（官方原版，未改动）
   results/results.jsonl                902 行逐题原始结果（451 题 × 2 臂）
+  leaderboard_snapshot_20261213.md   提交时官方榜单快照（第 1 名依据）
 ```
 
 ## 许可

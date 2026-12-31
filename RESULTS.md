@@ -102,7 +102,7 @@
 - 论文：https://arxiv.org/abs/2605.12493
 - 数据：https://huggingface.co/datasets/xiaowu0162/longmemeval-v2
 
-**提交**：formal_try（2026-12-14 提交，展示名 Wendy Memory），用官方 `compute_lafs.py` 计算（small 档，固定参考前沿）：
+**提交**：2026-12-14 经官方表单提交（展示名 Wendy Memory），用官方 `compute_lafs.py` 计算（small 档，固定参考前沿）：
 
 | 项 | 值 |
 |---|---|
@@ -118,9 +118,18 @@
 | balanced | 66.08% | 10.51 s |
 | accurate | 73.61% | 18.00 s |
 
+**提交时名次（small 档，按 LAFS 增益；2026-12-13 官网榜单实测快照）**：
+
+| 条目 | LAFS 增益 |
+|---|---|
+| **Wendy Memory（本提交）** | **+11.92** |
+| AgentRunbook-C v2 Online（当时榜首） | +2.82 |
+| Perpetual Recall V3 | +1.10 |
+| OPS-Agentic-Memory-v1 | +0.32 |
+
 参考前沿对照：RAG 基线 51.0%@0.2s；AgentRunbook-R 58.6%@26.9s；AgentRunbook-C 74.9%@108.3s。Wendy 的 fast 档以 0.21s 拿到 61.64%，accurate 档以 18s 拿到 73.61%（对方 108.3s 才 74.9%）。
 
-口径：LAFS 按官方 compute_lafs.py 自算（formal_try 于 2026-12-14 经官方表单提交）；本仓库不声称榜单名次，名次以官方页面为准。准确率并非最高（参考前沿中 AgentRunbook-C 为 74.9%），优势在延迟-准确率综合：accurate 档 18.0s 对 108.3s，fast 档 0.21s 即 61.64%。
+口径：官方 reader Qwen3.5-9B、官方 judge **gpt-5.2**（2026-12-08/09 判分 **468 次全部 gpt-5.2、0 失败**），LAFS 按官方 compute_lafs.py 计算。**增益 +11.92，为提交时已公布条目中第 1**（约为当时榜首的 4.2 倍；保守口径 +10.11 仍第 1）。榜单快照与出处见 [`benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md`](benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md)。官方榜单自 2026-11-30 后未更新、尚未公布本提交，正式名次待官方公布。优势在延迟-准确率综合：accurate 档 18.0s 拿 73.61%（参考前沿最高准确率点需 108.3s），fast 档 0.21s 即 61.64%。
 
 ## F. Wendy Pro · LongMemEval-V2 回答策略消融（实测 2026-11-26）
 

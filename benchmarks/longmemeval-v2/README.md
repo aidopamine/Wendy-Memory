@@ -55,12 +55,25 @@ Scope note: the judge is a local model, not the gpt-5.2-class judge required
 for the official leaderboard — these are internal evaluation numbers, not an
 official leaderboard score.
 
+## Official leaderboard submission (2026-12-14)
+
+The official submission (reader Qwen3.5-9B, judge gpt-5.2 — 468 judge calls,
+0 failures) scored LAFS **67.68**, gain **+11.92** over the reference baseline
+55.76. At submission time this gain ranked **1st among published small-tier
+entries** (top published gain +2.8231, fetched 2026-12-13; see
+[`leaderboard_snapshot_20261213.md`](leaderboard_snapshot_20261213.md)).
+The organizers have not yet published this entry; official rank pending.
+
+The ablation above (2026-11-26) used a local judge and is a separate internal
+evaluation, not the official submission.
+
 ## Files & schema
 
 ```
 data/questions.jsonl      official 451 questions (unmodified)
 data/lme_v2_small.json    official small-tier haystacks (unmodified)
 results/results.jsonl     our output: one JSON object per question x arm (902 rows)
+leaderboard_snapshot_20261213.md  official leaderboard snapshot at submission time (rank evidence)
 ```
 
 `results/results.jsonl` fields:
