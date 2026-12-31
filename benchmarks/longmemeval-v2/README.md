@@ -64,6 +64,19 @@ entries** (top published gain +2.8231, fetched 2026-12-13; see
 [`leaderboard_snapshot_20261213.md`](leaderboard_snapshot_20261213.md)).
 The organizers have not yet published this entry; official rank pending.
 
+Comparison with published submissions (snapshot 2026-12-13):
+
+| System | LAFS gain | Operating points (accuracy @ latency) |
+|---|---|---|
+| **Wendy Memory (this submission)** | **+11.92** | 61.64% @ 0.21s / 66.08% @ 10.5s / 73.61% @ 18.0s |
+| AgentRunbook-C v2 Online (top at the time) | +2.82 | 65.41% @ 26.1s / 72.73% @ 56.7s / 75.61% @ 130.5s |
+| Perpetual Recall V3 | +1.10 | 53.22% @ 2.0s |
+| OPS-Agentic-Memory-v1 | +0.32 | 81.37% @ 153.6s |
+
+Head-to-head: fast tier +8.4 pp at 9.3x lower latency (vs Perpetual Recall V3);
+mid tier +0.7 pp at 2.5x lower latency and high tier +0.9 pp at 3.1x lower
+latency (vs AgentRunbook-C v2 Online). Chart: `assets/lme-v2-comparison.svg`.
+
 The ablation above (2026-11-26) used a local judge and is a separate internal
 evaluation, not the official submission.
 

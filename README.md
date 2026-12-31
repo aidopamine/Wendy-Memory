@@ -95,6 +95,29 @@
 - **1/16 的上下文**：超长对话打平「带全部历史」的方案（80.6% vs 80.0%），平均每轮只用 **1,935 字**，对方 **30,572 字**。
 - **公开基准数据全公开**：LongMemEval-V2 的题目、记忆库、902 行逐题结果都在 [`benchmarks/longmemeval-v2/`](benchmarks/longmemeval-v2/)，可逐题审计。
 
+## 与已公布对手对比（LongMemEval-V2 官方榜 · small 档）
+
+榜单指标＝**LAFS 增益**（准确率×延迟前沿，官方 compute_lafs.py）。下表为 2026-12-13 官网榜单实测快照；Wendy 于 2026-12-14 提交，官方尚未公布本提交。
+
+| 系统 | LAFS 增益 | 运行点（准确率 @ 延迟） |
+|---|---|---|
+| **Wendy Memory（本提交）** | **+11.92** | 61.64% @ 0.21s ／ 66.08% @ 10.5s ／ 73.61% @ 18.0s |
+| AgentRunbook-C v2 Online（当时榜首） | +2.82 | 65.41% @ 26.1s ／ 72.73% @ 56.7s ／ 75.61% @ 130.5s |
+| Perpetual Recall V3 | +1.10 | 53.22% @ 2.0s |
+| OPS-Agentic-Memory-v1 | +0.32 | 81.37% @ 153.6s |
+
+**同档正面对比（准确率更高、延迟更低）：**
+
+| 对比 | Wendy | 对手 | 结果 |
+|---|---|---|---|
+| 快档 | 61.64% @ 0.21s | Perpetual Recall V3：53.22% @ 2.0s | **+8.4 pp，快 9.3 倍** |
+| 中档 | 66.08% @ 10.5s | AgentRunbook-C v2 Online：65.41% @ 26.1s | **+0.7 pp，快 2.5 倍** |
+| 高档 | 73.61% @ 18.0s | AgentRunbook-C v2 Online：72.73% @ 56.7s | **+0.9 pp，快 3.1 倍** |
+
+![LongMemEval-V2 comparison](assets/lme-v2-comparison.svg)
+
+参考基线（RAG / AgentRunbook-R / AgentRunbook-C / Codex）不参与排名。快照与出处见 [leaderboard_snapshot_20261213.md](benchmarks/longmemeval-v2/leaderboard_snapshot_20261213.md)。
+
 ## 测试平台（概要）
 
 - **Lite 电池（2026-10）**：三个系统用同一个本地模型、同一批题，上下文都约 2000 字；每项跑两遍；盲判＋成对检验。题目背景为单一用户的真实聊天与项目记录（脱敏），对照系统按常见做法自行实现。
@@ -126,6 +149,7 @@ README.md                              本文件（介绍＋三线成绩单）
 RESULTS.md                             每项测试的平台、口径、数字、日期
 LICENSE                                GPL-3.0（本仓库文档与结果）
 assets/scoreboard-chart.svg            Lite 主成绩对比图
+assets/lme-v2-comparison.svg           LongMemEval-V2 对手对比图（增益＋延迟-准确率）
 results/longmemeval-v2-summary.json    LongMemEval-V2 汇总（451 题 × 2 臂）
 results/longmemeval-v2-breakdown.json  从原始逐题行重算的分域/分题型/配对统计
 benchmarks/longmemeval-v2/

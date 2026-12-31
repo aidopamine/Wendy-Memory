@@ -120,12 +120,22 @@
 
 **提交时名次（small 档，按 LAFS 增益；2026-12-13 官网榜单实测快照）**：
 
-| 条目 | LAFS 增益 |
-|---|---|
-| **Wendy Memory（本提交）** | **+11.92** |
-| AgentRunbook-C v2 Online（当时榜首） | +2.82 |
-| Perpetual Recall V3 | +1.10 |
-| OPS-Agentic-Memory-v1 | +0.32 |
+| 条目 | LAFS 增益 | 运行点（准确率 @ 延迟） |
+|---|---|---|
+| **Wendy Memory（本提交）** | **+11.92** | 61.64% @ 0.21s ／ 66.08% @ 10.5s ／ 73.61% @ 18.0s |
+| AgentRunbook-C v2 Online（当时榜首） | +2.82 | 65.41% @ 26.1s ／ 72.73% @ 56.7s ／ 75.61% @ 130.5s |
+| Perpetual Recall V3 | +1.10 | 53.22% @ 2.0s |
+| OPS-Agentic-Memory-v1 | +0.32 | 81.37% @ 153.6s |
+
+**同档正面对比（准确率更高、延迟更低）**：
+
+| 对比 | Wendy | 对手 | 结果 |
+|---|---|---|---|
+| 快档 | 61.64% @ 0.21s | Perpetual Recall V3：53.22% @ 2.0s | **+8.4 pp，快 9.3 倍** |
+| 中档 | 66.08% @ 10.5s | AgentRunbook-C v2 Online：65.41% @ 26.1s | **+0.7 pp，快 2.5 倍** |
+| 高档 | 73.61% @ 18.0s | AgentRunbook-C v2 Online：72.73% @ 56.7s | **+0.9 pp，快 3.1 倍** |
+
+对比图：`assets/lme-v2-comparison.svg`（增益条形＋延迟-准确率散点，数字均出自快照）。
 
 参考前沿对照：RAG 基线 51.0%@0.2s；AgentRunbook-R 58.6%@26.9s；AgentRunbook-C 74.9%@108.3s。Wendy 的 fast 档以 0.21s 拿到 61.64%，accurate 档以 18s 拿到 73.61%（对方 108.3s 才 74.9%）。
 
