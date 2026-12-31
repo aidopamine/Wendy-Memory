@@ -120,7 +120,7 @@
 
 参考前沿对照：RAG 基线 51.0%@0.2s；AgentRunbook-R 58.6%@26.9s；AgentRunbook-C 74.9%@108.3s。Wendy 的 fast 档以 0.21s 拿到 61.64%，accurate 档以 18s 拿到 73.61%（对方 108.3s 才 74.9%）。
 
-口径：LAFS 为按官方脚本自算；官方榜单尚未发布该提交，不与已上榜条目直接比较。
+口径：LAFS 按官方 compute_lafs.py 自算（formal_try 于 2026-12-14 经官方表单提交）；本仓库不声称榜单名次，名次以官方页面为准。准确率并非最高（参考前沿中 AgentRunbook-C 为 74.9%），优势在延迟-准确率综合：accurate 档 18.0s 对 108.3s，fast 档 0.21s 即 61.64%。
 
 ## F. Wendy Pro · LongMemEval-V2 回答策略消融（实测 2026-11-26）
 
